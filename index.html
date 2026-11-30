@@ -1159,7 +1159,7 @@ function inner(list,map,filt){const base=!isImg(S.radars[map])&&BASE_RADAR[map],
     if(showNames||ed)bg+=callsOf(map).map((c,k)=>{const site=c[0]==='A'||c[0]==='B';return `<text x="${n0(c[1])}" y="${n0(c[2])+(site?16:7)}" text-anchor="middle" ${F} font-weight="${site?800:600}" font-size="${site?44:17}" fill="${ed?'#ffc400':site?'#ff7ac3':CREAM}" fill-opacity="${site?1:.82}" stroke="${INK}" stroke-width="${site?7:4}" paint-order="stroke" stroke-linejoin="round" ${ed?`data-n="${k}" style="cursor:move"`:'pointer-events="none"'}>${esc(c[0])}</text>`}).join('');
     bg+=`<text x="988" y="988" text-anchor="end" font-family="Barlow,sans-serif" font-size="18" fill="#ab9cc6" pointer-events="none">Mapa: ${esc(RADAR_SRC[map]||'')}</text>`;
   }
-  return bg+(list||[]).map((e,i)=>filt&&!vis(e)?'':elSVG(e,i)).join('')}
+  return bg+(list||[]).map((e,i)=>filt&&!vis(e)?'<g class="dimEl" opacity=".35">'+elSVG(e,i)+'</g>':elSVG(e,i)).join('')}
 const pth=(els,m)=>`<span class="board pth${radClass(m)}"><svg viewBox="0 0 1000 1000" aria-hidden="true">${inner(els||[],m)}</svg></span>`;
 const radClass=m=>MAPS.includes(m)?' rad-'+m:'';
 function pPoolDraw(){const el=$('#pPool');if(!el)return;const cm=$('#pMap').value,pl=poolOf(),ms=MAPS.slice().sort((a,b)=>pl.includes(b)-pl.includes(a)),sg=ms.join()+'|'+cm;if(el.dataset.sg===sg)return;el.dataset.sg=sg;el.innerHTML=ms.map(m=>`<button type="button" data-act="pMapGo" data-m="${esc(m)}" aria-pressed="${m===cm}" style="background-image:url('${MAPIMG[m]||''}')">${esc(m)}</button>`).join('')}

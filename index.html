@@ -65,7 +65,10 @@ main{padding-block:28px 64px}
 .head p{max-width:60ch}
 
 /* Inicio */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;position:relative;isolation:isolate}
+.hero .dither{position:absolute;inset:-28px 0;width:100%;height:calc(100% + 56px);z-index:-1;pointer-events:none;image-rendering:pixelated;opacity:.5;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 68% 50%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 68% 50%,#000 30%,transparent 78%)}
+:root[data-fq=light] .hero .dither{opacity:.22}
+@media (max-width:900px){.hero .dither{-webkit-mask-image:radial-gradient(ellipse 90% 34% at 50% 26%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 34% at 50% 26%,#000 30%,transparent 80%)}}
 .hero h1{font-size:clamp(3.5rem,10vw,6.5rem)}
 .hero h1 span{color:var(--accent)}
 .hero .copy{display:grid;gap:16px}
@@ -1812,6 +1815,23 @@ function setLang(l){LANG=l==='en'?'en':'es';try{localStorage.setItem('fiveiq.lan
   trObs.disconnect();if(LANG==='en'){trNode(document.body);document.title=trStr(document.title)}else{trRestore(document.body);document.title=BASETITLE||document.title}trObs.observe(document.body,TROPT);
   if(LANG==='en'){const b2=document.getElementById('langBtn');b2&&b2.setAttribute('aria-label','Language: English. Tap to switch to Spanish')}}
 try{if(localStorage.getItem('fiveiq.lang')==='en')setLang('en');else{document.documentElement.lang='es';trObs.observe(document.body,TROPT)}}catch(e){}
+/* ---------- Fondo dither de Inicio ---------- */
+(function(){const hero=document.querySelector('#v-inicio .hero');if(!hero)return;const cv=document.createElement('canvas');cv.className='dither';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+  const ctx=cv.getContext('2d'),PX=4,B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v=>(v+.5)/64);
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');let W=0,H=0,img=null,raf=0,vis=true,t0=performance.now(),cols=null;
+  const hex=s=>{s=String(s).trim();const m=s.match(/^#([0-9a-f]{6})$/i);if(m){const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255]}const r=s.match(/\d+(\.\d+)?/g);return r&&r.length>=3?r.slice(0,3).map(Number):[224,33,143]};
+  function colors(){const cs=getComputedStyle(document.documentElement);cols=[hex(cs.getPropertyValue('--p1')||'#9b5cff'),hex(cs.getPropertyValue('--accent')||'#e0218f')]}
+  function size(){const r=cv.getBoundingClientRect(),w=Math.max(1,Math.ceil(r.width/PX)),h=Math.max(1,Math.ceil(r.height/PX));if(w===W&&h===H)return;W=w;H=h;cv.width=W;cv.height=H;img=ctx.createImageData(W,H)}
+  function frame(now){const t=(now-t0)/1000*.35,d=img.data,a=cols[0],b=cols[1],nar=innerWidth<=900,cx=W*(nar?.5:.68),cy=H*(nar?.26:.48);
+    for(let y=0;y<H;y++){for(let x=0;x<W;x++){const u=x/W,v=y/H,dx=(x-cx)/W,dy=(y-cy)/H*1.4,rad=Math.sqrt(dx*dx+dy*dy);
+      let f=Math.sin(u*6.2+t)*.5+Math.sin(v*7.1-t*.8+Math.sin(u*3+t*.6)*1.6)*.5+Math.sin((u+v)*4.3+t*1.3)*.35;f=(f+1.35)/2.7;f=f*.85+(1-Math.min(1,rad*1.9))*.55-.32;
+      const th=B[(y&7)*8+(x&7)],k=(y*W+x)*4;if(f>th+.42){d[k]=b[0];d[k+1]=b[1];d[k+2]=b[2];d[k+3]=255}else if(f>th){d[k]=a[0];d[k+1]=a[1];d[k+2]=a[2];d[k+3]=255}else d[k+3]=0}}
+    ctx.putImageData(img,0,0)}
+  function loop(now){raf=0;if(!vis||document.hidden)return;size();frame(now);if(!rm.matches)raf=requestAnimationFrame(loop)}
+  const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  colors();new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()}).observe(cv);
+  document.addEventListener('visibilitychange',go);addEventListener('resize',()=>{W=0;go()});rm.addEventListener&&rm.addEventListener('change',go);
+  new MutationObserver(()=>{colors();go()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fq','data-theme','class','style']});go()})();
 </script>
 </body>
 </html>

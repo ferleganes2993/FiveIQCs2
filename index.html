@@ -572,7 +572,7 @@ html[data-fq=light] #zoom .vw-h h3,html[data-fq=light] #zoom #vwNotes{color:#f6e
 #luMapWrap .board{grid-area:board}#luPanel{grid-area:det;align-content:start}#luListCol{grid-area:list;align-content:start;gap:10px}
 #luListCol .lurows{max-height:420px}
 @media (min-width:1100px){#luMapWrap.lu3{max-width:none;grid-template-areas:"list board det";grid-template-columns:minmax(240px,300px) minmax(0,1fr) minmax(320px,380px);align-items:start}
-  #luListCol,#luPanel{position:sticky;top:132px;max-height:calc(100vh - 148px);overflow:auto}#luListCol .lurows{max-height:none;overflow:visible}}
+  #luListCol,#luPanel{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}#luListCol .lurows{max-height:none;overflow:visible}}
 .lch{display:grid;gap:2px}.lch b{font-size:1rem}
 #luListCol .lurows button{align-items:center}#luListCol .lurows button b{display:grid;white-space:normal}#luListCol .lurows button b small{color:var(--muted);font-weight:400;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lnum{font-style:normal;font-size:.72rem;color:var(--muted);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
@@ -584,9 +584,6 @@ html[data-fq=light] #zoom .vw-h h3,html[data-fq=light] #zoom #vwNotes{color:#f6e
 .ldtabs{display:flex;gap:6px;flex-wrap:wrap}.ldtabs button{padding:4px 12px;font-size:.85rem;border-radius:99px;background:transparent}.ldtabs button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .ldmeta{display:flex;flex-wrap:wrap;gap:6px}
 #luPanel .lu>.thumb,#luPanel .lu>h3,#luPanel .lu .steps,#luPanel .lu>.lumeta,#luPanel .lu>.luthr,#luPanel .lu>.fav,#luPanel .lu>dl{display:none}
-/* filtros en una línea */
-#v-utilidades .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:8px 0;position:sticky;top:60px;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
-#v-utilidades .filters>*{flex:none}
 /* ===== Controles del mapa en cápsula ===== */
 .zctl{left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:rgba(14,8,28,.88);border:1px solid var(--line);backdrop-filter:blur(8px);max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
 .zctl button{width:34px;height:34px;border:0;background:transparent;border-radius:99px;font-size:1.05rem;flex:none}
